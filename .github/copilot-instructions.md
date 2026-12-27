@@ -7,13 +7,14 @@ Always use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/
 **Format:** `<type>(optional scope): <description>`
 
 | Type | Effect | When to use |
-|------|--------|-------------|
+| ------ | -------- | ------------- |
 | `fix` | PATCH release | Patches a bug |
 | `feat` | MINOR release | Introduces a new feature |
 | `BREAKING CHANGE` footer | MAJOR release | Introduces a breaking API change |
 | `build`, `chore`, `ci`, `docs`, `style`, `refactor`, `perf`, `test` | No release | All other changes |
 
 **Rules:**
+
 - A scope may be added in parentheses for extra context: `feat(parser): add ability to parse arrays`. A scope may **NOT** contain a slash (`/`).
 - Breaking changes must include `BREAKING CHANGE:` in the footer: `feat: drop support for Node 6`
 - Commit message titles must also match the project pattern: `^(fix|feat|build|chore|ci|docs|style|refactor|perf|test)/[a-z0-9._-]+$`
@@ -25,7 +26,7 @@ Write commit messages using the Conventional Commits format, ensuring the header
 This is a **Chef InSpec compliance profiles** collection for the [sommerfeld-io](https://github.com/sommerfeld-io) organization. Profiles are reusable libraries included as dependencies in other InSpec projects — they cannot be run directly from GitHub.
 
 | Profile | Purpose |
-|---------|---------|
+| --------- | --------- |
 | `container-essentials` | Compliance checks for container images |
 | `linux-essentials` | Shared checks for Linux hosts (OS, packages, bash config, git, docker, ssh, etc.) |
 | `desktop-essentials` | Desktop-only checks layered on top of `linux-essentials` |
@@ -38,12 +39,12 @@ Each profile lives in `profiles/<name>/` with an `inspec.yml` (metadata + inputs
 All commands require Docker to be running.
 
 | Command | What it does |
-|---------|-------------|
-| `task lint` | Runs all linters (yaml, filenames, folders, workflows, markdown-links) via Docker Compose |
+| --------- | ------------- |
+| `task lint` | Runs all linters (yaml, filenames, folders, workflows, markdown, markdown-links) via Docker Compose |
 | `task check` | Validates all InSpec profiles with `chef/inspec:5.22.76` |
 | `task cleanup` | Prunes Docker containers/volumes and resets filesystem permissions |
 
-Individual linters: `docker compose up lint-<yaml|filenames|folders|workflows> --exit-code-from lint-<name>`, link check: `docker compose up markdown-links --exit-code-from markdown-links`
+Individual linters: `docker compose up lint-<yaml|filenames|folders|workflows|markdown|markdown-links> --exit-code-from lint-<name>`
 Individual profile check: `docker compose up check-profile-<container-essentials|linux-essentials|desktop-essentials|ollama-essentials> --exit-code-from check-profile-<name>`
 
 ## InSpec Control Conventions
@@ -77,6 +78,7 @@ end
 ## File Naming Conventions
 
 From [`.ls-lint.yml`](.ls-lint.yml):
+
 - `.rb`, `.yml`, `.yaml`, `.md`, `.json`, `.sh` → `kebab-case`
 - `.java`, `.kt` → `PascalCase`
 - `Dockerfile`, `Vagrantfile` → `PascalCase`

@@ -44,7 +44,25 @@ services:
     command: .
     tty: *tty
 
-  markdown-links:
+  # Lints every Markdown file of this repo (rules: .markdownlint.yml). Excluded: third-party and
+  # generated files, and .github/skills
+  # (a checkout of another repo).
+  lint-markdown:
+    image: davidanson/markdownlint-cli2:v0.23.3
+    volumes: *volumes
+    working_dir: *default-workdir
+    entrypoint: markdownlint-cli2
+    command:
+      - "**/*.md"
+      - "#**/node_modules"
+      - "#**/.terraform"
+      - "#target"
+      - "#_bmad"
+      - "#.claude/skills/bmad-*/**"
+      - "#.github/skills"
+    tty: *tty
+
+  lint-markdown-links:
     image: lycheeverse/lychee:latest
     volumes: *volumes
     working_dir: *default-workdir
